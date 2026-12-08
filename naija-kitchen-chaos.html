@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#faf7f2" />
+<title>Naija Kitchen Chaos — Gameplay Analytics | Ositadimma Nwaigwe</title>
+<meta name="description" content="Case study: instrumentation and gameplay telemetry for Naija Kitchen Chaos, a multiplayer cooking game — PostHog, Python and Tableau." />
+<link rel="stylesheet" href="style.css" />
+<meta property="og:site_name" content="Ositadimma Nwaigwe — Data Analyst" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Naija Kitchen Chaos — from losing 7 of 10 sessions to a tuned, winnable game" />
+<meta property="og:description" content="Case study: instrumentation and gameplay telemetry for Naija Kitchen Chaos, a multiplayer cooking game — PostHog, Python and Tableau." />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="compact">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">← All projects</a></p>
+    <p class="eyebrow">Case study 1 of 4</p>
+    <h1 class="page-title">Naija Kitchen Chaos — from losing 7 of 10 sessions to a tuned, winnable game</h1>
+    <p class="meta"><span><b>Lead Data Analyst</b></span><span>14-person team</span><span>Build Season 2026</span><span>PostHog, Python, Tableau</span></p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="case">
+
+    <aside class="case-rail">
+      <p class="summary">
+        Built the analytics pipeline that turned raw gameplay events into the tuning changes
+        that made a multiplayer cooking game actually winnable.
+      </p>
+
+
+      <div class="tags">
+        <span class="tag">Gameplay analytics</span>
+        <span class="tag">Event instrumentation</span>
+        <span class="tag">PostHog</span>
+        <span class="tag">Python</span>
+        <span class="tag">Tableau</span>
+      </div>
+
+      <div class="links">
+        <a href="https://medium.com/@nwaigweaustin96/case-study-report-220b577022cb">Case study (7 min read)</a>
+        <a href="https://public.tableau.com/app/profile/christian.orji/viz/NAIJAKITCHENKAOS/Dashboard1">Tableau dashboard</a>
+        <a href="https://studioultra.itch.io/naija-kitchen-chaos">Playable build</a>
+        <a href="https://github.com/Ocyter/data-analysis-portfolio">View code on GitHub</a>
+      </div>
+    </aside>
+
+    <article class="project case-body">
+      <p class="lede">The team's question was simple: was the game too hard, or too confusing? I instrumented five event streams, reconciled them in Python, and built the Tableau reporting that showed players were running out of time — not misreading the controls.</p>
+
+      <div class="case-intro">
+      <figure class="fig">
+        <picture>
+          <source media="(max-width:640px)" srcset="naija-signals-mobile.png" width="700" height="560" />
+          <img src="naija-signals.png" width="760" height="300"
+               alt="Chart of three playtest signals: 30% of sessions won, 60% of burning alarms traced to the primary stove pot, and 11.7% of player actions spent plating." />
+        </picture>
+        <figcaption>The three numbers that drove the tuning pass, measured across the instrumented playtests.</figcaption>
+      </figure>
+
+      <div class="fact-block">
+        <p class="fact-label">What changed</p>
+        <div class="stats">
+          <div class="stat"><p class="v">30%</p><p class="k">Playtest win rate</p></div>
+          <div class="stat"><p class="v">60%</p><p class="k">Burns from one pot</p></div>
+          <div class="stat"><p class="v">11.7%</p><p class="k">Actions spent plating</p></div>
+          <div class="stat"><p class="v">5</p><p class="k">Event streams</p></div>
+        </div>
+      </div>
+      </div>
+
+      <div class="block">
+        <span class="label">The problem</span>
+        <p>The prototype was losing players and nobody knew why. Was the timer too tight, or were
+        the controls unclear? Without measurement, the team would have balanced the game on instinct.</p>
+      </div>
+
+      <div class="block">
+        <span class="label">What I did</span>
+        <p>Instrumented the Unity build with PostHog, capturing five event streams — kitchen actions,
+        appliance state changes, level starts, level ends and resolved orders — each stamped with
+        player, session and timestamp. Unpacked the raw JSON in Python, validated it in Google Sheets,
+        and built a Tableau dashboard that let the developers read game balance at a glance.</p>
+      </div>
+
+      <div class="block">
+        <span class="label">What the data showed</span>
+        <ul>
+          <li><b>The game was hard, not confusing.</b> A 30% win rate, with 7 of 10 sessions lost — but
+          by narrow margins, meaning players ran out of time rather than misreading the controls.</li>
+          <li><b>One appliance caused most of the pain.</b> The primary stove pot triggered 60% of all
+          burning alarms, because players could not watch it while prepping ingredients.</li>
+          <li><b>The last step was the weakest.</b> Plating was just 11.7% of player actions, while 60%
+          of effort went to fetching, chopping and grilling — so plating was always rushed.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <span class="label">What changed because of it</span>
+        <p>Each finding mapped to a shipped fix: the level timer gained 30 seconds and the score target
+        dropped 15%; the suya pounding threshold fell from five inputs to three; and a three-second
+        warning animation now plays before a pot burns. The final sprint re-focused from new features
+        to tuning the numbers the data pointed at.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="section-head"><h2>The dashboard</h2><div class="rule"></div></div>
+
+  <figure class="fig bleed">
+    <img src="naija-dashboard.png" width="1000" height="800"
+         alt="Three panels from the Naija Kitchen Chaos Tableau workbook: the win and loss share, player score achievements by outcome, and the order burn-serve ratio." />
+    <figcaption>The shared Tableau workbook, with the Tableau site chrome cropped away. The team read
+    game balance from these views: win/loss share by player, score outcomes by achievement and the
+    burn-serve ratio on completed orders.<br /><span class="note">This is the early quick-analysis
+    pass, and its win/loss pie is counted per player; the final figures — including the 30% session win
+    rate — are the ones in the case study above.</span></figcaption>
+  </figure>
+
+  <div class="pager">
+    <a href="index.html">← All projects</a>
+    <a href="ecommerce-behaviour.html">Next: E-Commerce Customer Behaviour Analysis →</a>
+  </div>
+
+  <footer>
+    <p><strong>Ositadimma Nwaigwe</strong> — Data Analyst, Abuja, Nigeria.</p>
+    <p><a href="mailto:nwaigweaustin96@gmail.com">nwaigweaustin96@gmail.com</a> · <a href="Osita-Nwaigwe-Resume.pdf" download>Download CV (PDF)</a></p>
+    <p><a href="https://github.com/Ocyter">GitHub</a> · <a href="https://www.linkedin.com/in/osita-nwaigwe-a2288b394">LinkedIn</a> · <a href="https://github.com/Ocyter/data-analysis-portfolio">View code on GitHub</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
