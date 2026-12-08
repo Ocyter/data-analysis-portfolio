@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#faf7f2" />
+<title>E-Commerce Customer Behaviour Analysis | Ositadimma Nwaigwe</title>
+<meta name="description" content="A 500-customer e-commerce study in Python, Pandas and Power BI showing that engagement does not predict purchases." />
+<link rel="stylesheet" href="style.css" />
+<meta property="og:site_name" content="Ositadimma Nwaigwe — Data Analyst" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="E-Commerce Customer Behaviour Analysis — engagement is a false signal; the leak is at checkout" />
+<meta property="og:description" content="A 500-customer e-commerce study in Python, Pandas and Power BI showing that engagement does not predict purchases." />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="compact">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">← All projects</a></p>
+    <p class="eyebrow">Case study 2 of 4</p>
+    <h1 class="page-title">E-Commerce Customer Behaviour Analysis — engagement is a false signal; the leak is at checkout</h1>
+    <p class="meta"><span><b>Data Analyst</b></span><span>Learnable Standardization Test (Hands-On)</span><span>August 2026</span><span>Python, Pandas, Power BI</span></p>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="case">
+
+    <aside class="case-rail">
+      <p class="summary">
+        A 500-customer study showing that engagement volume does not predict purchases — and that
+        the recoverable money sits at the cart-to-checkout step.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><p class="v">500</p><p class="k">Customers</p></div>
+        <div class="stat"><p class="v">80.2%</p><p class="k">Conversion rate</p></div>
+        <div class="stat"><p class="v">12.6%</p><p class="k">Cart-to-purchase drop</p></div>
+        <div class="stat"><p class="v">r ≈ 0</p><p class="k">Engagement vs purchase</p></div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Correlation analysis</span>
+        <span class="tag">Segmentation</span>
+        <span class="tag">Funnel analysis</span>
+      </div>
+
+      <div class="links">
+        <a href="https://github.com/Ocyter/data-analysis-portfolio">View code on GitHub</a>
+        <a href="https://github.com/Ocyter/Ecommerce-Customer-Analysis">E-commerce analysis repo</a>
+        <span class="note">Full report and Power BI dashboard available on request.</span>
+      </div>
+    </aside>
+
+    <article class="project case-body">
+      <p class="lede">The marketplace's assumption was simple: more browsing means more buying. The data showed engagement predicted nothing — and 12.6% of carts never made it to checkout.</p>
+
+      <div class="block">
+        <span class="label">The problem</span>
+        <p>A marketplace assumed that the more customers browse, the more they buy — and was optimising
+        for time on site. I was asked to test that assumption and find where conversion actually leaks.</p>
+      </div>
+
+      <div class="block">
+        <span class="label">What I did</span>
+        <p>Cleaned and standardised a 500-row, 9-field dataset in Pandas — checking types, duplicates and
+        missing values, trimming and normalising categorical values. Ran demographic, device, behavioural
+        and location analysis with Pearson correlation testing in NumPy, explored it in Matplotlib
+        and Seaborn, then built a four-page interactive Power BI report covering overview, customer and
+        device, behaviour and location, and correlation.</p>
+      </div>
+
+      <div class="block">
+        <span class="label">What the data showed</span>
+        <ul>
+          <li><b>Engagement was a false signal.</b> Correlations with purchases were effectively zero —
+          browsing time r ≈ −0.023, pages viewed r ≈ 0.014, cart items r ≈ 0.010.</li>
+          <li><b>Device behaviour differs.</b> Mobile carried the most customers (178) and purchases;
+          tablet converted best at 81.6% with the longest sessions; desktop lagged at 77.99%.</li>
+          <li><b>The cart is the leak.</b> 459 customers reached the cart; 401 purchased. A 12.6% drop at
+          the final step — the largest in the funnel.</li>
+          <li><b>A small, targetable minority.</b> 13 High Value Customers (2.6%), 26 Window Shoppers
+          (5.2%) and 16 Cart Abandoners (3.2%) — 8.4% of the base worth focused campaigns.</li>
+          <li><b>Location matters.</b> Delhi converted at 87.14% against Hyderabad's 72.58% — a
+          14.6-point spread worth an operational investigation.</li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <span class="label">What changed because of it</span>
+        <p>Seven prioritised recommendations, led by cutting cart-to-checkout friction, auditing the
+        desktop experience, and re-targeting the 42 high-intent window shoppers and abandoners instead
+        of chasing more traffic.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="pager">
+    <a href="naija-kitchen-chaos.html">← Previous: Naija Kitchen Chaos</a>
+    <a href="customer-segmentation.html">Next: The Myth of Time on Site →</a>
+  </div>
+
+  <footer>
+    <p><strong>Ositadimma Nwaigwe</strong> — Data Analyst, Abuja, Nigeria.</p>
+    <p><a href="mailto:nwaigweaustin96@gmail.com">nwaigweaustin96@gmail.com</a> · <a href="Osita-Nwaigwe-Resume.pdf" download>Download CV (PDF)</a></p>
+    <p><a href="https://github.com/Ocyter">GitHub</a> · <a href="https://www.linkedin.com/in/osita-nwaigwe-a2288b394">LinkedIn</a> · <a href="https://github.com/Ocyter/data-analysis-portfolio">View code on GitHub</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
