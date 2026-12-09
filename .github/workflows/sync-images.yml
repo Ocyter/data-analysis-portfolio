@@ -1,0 +1,39 @@
+name: Sync portfolio images
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download images from the live site
+        run: |
+          set -e
+          base=https://ositadimma-nwaigwe-data-analysis-portfolio-us5mxv.freebuff.site
+          curl -fsSL -o naija-dashboard.png "$base/naija-dashboard.png"
+          curl -fsSL -o naija-signals.png "$base/naija-signals.png"
+          curl -fsSL -o naija-signals-mobile.png "$base/naija-signals-mobile.png"
+          curl -fsSL -o Osita-Nwaigwe-Resume.pdf "$base/Osita-Nwaigwe-Resume.pdf"
+          file naija-dashboard.png naija-signals.png naija-signals-mobile.png
+
+      - name: Commit the files
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add naija-dashboard.png naija-signals.png naija-signals-mobile.png Osita-Nwaigwe-Resume.pdf
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Sync portfolio images from the live site"
+            git push
+          fi
